@@ -1,0 +1,123 @@
+{
+  "profiles": [
+    {
+      "id": "chief",
+      "playerName": "首领本人",
+      "inventory": {
+        "barbarian": 2,
+        "archer": 1,
+        "goblin": 1,
+        "wall-breaker": 1,
+        "wizard": 1,
+        "healer": 2,
+        "dragon": 1,
+        "pekka": 1,
+        "baby-dragon": 1,
+        "miner": 2,
+        "electro-dragon": 1,
+        "yeti": 1,
+        "minion": 1,
+        "hog-rider": 1,
+        "valkyrie": 2,
+        "witch": 1,
+        "bowler": 1,
+        "builder-raged-barbarian": 1,
+        "builder-sneaky-archer": 2,
+        "builder-bomber": 1,
+        "super-barbarian": 1,
+        "super-archer": 1,
+        "super-wizard": 2,
+        "giant": 0
+      },
+      "updatedAt": "2026-08-12T11:30:01.204Z"
+    },
+    {
+      "id": "moon-queen",
+      "playerName": "月光女皇",
+      "inventory": {
+        "giant": 2,
+        "balloon": 2,
+        "dragon-rider": 1,
+        "electro-titan": 2,
+        "root-rider": 1,
+        "thrower": 1,
+        "barbarian": 0,
+        "healer": 0,
+        "miner": 0,
+        "minion": 1,
+        "hog-rider": 1,
+        "valkyrie": 1,
+        "golem": 2,
+        "lava-hound": 1,
+        "ice-golem": 2,
+        "builder-boxer-giant": 2,
+        "builder-night-witch": 1,
+        "builder-sneaky-archer": 0,
+        "super-wizard": 0,
+        "super-dragon": 2,
+        "inferno-dragon": 1,
+        "ice-hound": 2
+      },
+      "updatedAt": "2026-08-12T10:18:00.000Z"
+    },
+    {
+      "id": "green-lightning",
+      "playerName": "绿色闪电",
+      "inventory": {
+        "barbarian": 0,
+        "archer": 1,
+        "goblin": 2,
+        "miner": 1,
+        "meteor-golem": 2,
+        "headhunter": 2,
+        "apprentice-warden": 1,
+        "druid": 2,
+        "furnace": 1,
+        "ruin-witch": 2,
+        "builder-cannon-cart": 2,
+        "builder-drop-ship": 1,
+        "builder-hog-glider": 2,
+        "super-wall-breaker": 2,
+        "super-miner": 1,
+        "super-yeti": 2,
+        "super-wizard": 0
+      },
+      "updatedAt": "2026-08-12T09:58:00.000Z"
+    },
+    {
+      "id": "night-builder",
+      "playerName": "夜世界工头",
+      "inventory": {
+        "barbarian": 1,
+        "healer": 0,
+        "builder-raged-barbarian": 2,
+        "builder-sneaky-archer": 0,
+        "builder-beta-minion": 2,
+        "builder-baby-dragon": 2,
+        "builder-power-pekka": 2,
+        "super-wizard": 0,
+        "rocket-balloon": 2,
+        "super-minion": 2,
+        "super-hog-rider": 1,
+        "super-witch": 2,
+        "super-bowler": 1
+      },
+      "updatedAt": "2026-08-12T09:46:00.000Z"
+    },
+    {
+      "id": "6c4dc175-2685-4411-934f-7dffd429e9a8",
+      "playerName": "野生咖啡师",
+      "inventory": {
+        "barbarian": 2,
+        "archer": 1,
+        "goblin": 1,
+        "baby-dragon": 1,
+        "dragon-rider": 1,
+        "golem": 1,
+        "ice-golem": 1,
+        "bowler": 1
+      },
+      "updatedAt": "2026-08-12T11:31:46.240Z"
+    }
+  ]
+}

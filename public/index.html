@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111819" />
+    <meta name="description" content="部落冲突集卡活动的部落内自动交换匹配工具" />
+    <title>部落换卡局 · Clash Card Matchmaker</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="部落换卡局首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 52 58" role="img">
+            <path d="M26 2 48 11v18c0 13-8 22-22 27C12 51 4 42 4 29V11L26 2Z" />
+            <path d="m17 19 9-5 9 5v11l-9 5-9-5V19Z" />
+            <path d="m20 39 12-20M20 19l12 20" />
+          </svg>
+        </span>
+        <span><strong>部落换卡局</strong><small>CLASH CARD ROOM</small></span>
+      </a>
+
+      <nav class="view-switch" aria-label="主导航">
+        <button class="view-button is-active" data-view="collection">
+          <span class="nav-icon">▦</span> 我的卡册
+        </button>
+        <button class="view-button" data-view="matches">
+          <span class="nav-icon">⇄</span> 交换匹配
+          <span class="nav-badge" id="matchBadge" hidden>0</span>
+        </button>
+      </nav>
+
+      <button class="identity" id="identityButton" aria-label="切换玩家">
+        <span class="online-dot"></span>
+        <span><b id="headerName">尚未登录</b><small id="headerPool">点击进入换卡池</small></span>
+        <span class="chevron">⌄</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="collection-view view-panel is-active" id="collectionView">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <div class="eyebrow"><span></span> AUG. 2026 · 部落周年集卡行动</div>
+            <h1>把重复，<em>换成最后一张。</em></h1>
+            <p>点一下标记“已收集”，再点一下标记“有多余”。系统只会撮合双方都能拿出重复卡的严格双向交换。</p>
+            <div class="legend" aria-label="卡牌状态说明">
+              <span><i class="legend-dot missing"></i>缺少</span>
+              <span><i class="legend-dot owned"></i>已收集</span>
+              <span><i class="legend-dot spare"></i>有多余 ×2+</span>
+            </div>
+          </div>
+
+          <div class="progress-block">
+            <div class="progress-ring" id="progressRing" style="--progress: 0">
+              <div><strong id="collectedCount">0</strong><span>/ 60</span><small>已收集</small></div>
+            </div>
+            <div class="progress-stats">
+              <div><b id="missingCount">60</b><span>仍缺少</span></div>
+              <div><b id="spareCount">0</b><span>可交换</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="workspace">
+          <aside class="category-rail" id="categoryRail" aria-label="卡牌类别"></aside>
+
+          <div class="binder">
+            <div class="binder-head">
+              <div>
+                <span class="section-kicker">CARD BINDER / 卡牌册</span>
+                <h2 id="categoryTitle">全部 60 张卡牌</h2>
+              </div>
+              <div class="binder-tools">
+                <label class="search-box">
+                  <span>⌕</span>
+                  <input type="search" id="cardSearch" placeholder="搜索兵种" autocomplete="off" />
+                </label>
+                <button class="compact-button" id="clearButton" title="清空当前卡册">清空</button>
+              </div>
+            </div>
+            <div class="card-grid" id="cardGrid" aria-live="polite"></div>
+            <div class="empty-state" id="emptyState" hidden>
+              <span>⌕</span>
+              <b>没有找到这张卡</b>
+              <p>试试兵种的中文名或英文名。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="save-bar" id="saveBar">
+          <div class="save-status">
+            <span class="pulse-dot"></span>
+            <div><b id="saveStatusTitle">卡册尚未修改</b><small id="saveStatusText">你的选择会保存到部落匹配池</small></div>
+          </div>
+          <div class="save-actions">
+            <button class="text-button" id="viewMatchesButton">先看匹配</button>
+            <button class="primary-button" id="saveButton">保存并开始匹配 <span>→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="matches-view view-panel" id="matchesView">
+        <div class="match-hero">
+          <div>
+            <div class="eyebrow"><span></span> LIVE MATCH BOARD / 实时撮合</div>
+            <h1>严格双向，<em>匹配到了再交换。</em></h1>
+            <p>只有“对方有你缺的重复卡”且“你也有对方缺的重复卡”才会出现在这里。</p>
+          </div>
+          <div class="clan-stamp">
+            <small>当前匹配池</small>
+            <strong>全服双向换卡池</strong>
+            <span>STRICT 2-WAY ONLY</span>
+            <b><i></i><span id="memberCount">0 位玩家已登记</span></b>
+          </div>
+        </div>
+
+        <div class="match-toolbar">
+          <div class="match-tabs">
+            <span class="match-filter is-active">双向交换成功 <b id="allMatchCount">0</b></span>
+          </div>
+          <button class="refresh-button" id="refreshMatchesButton"><span>↻</span> 刷新匹配</button>
+        </div>
+
+        <div class="match-list" id="matchList"></div>
+
+        <div class="no-matches" id="noMatches" hidden>
+          <div class="radar"><i></i><i></i><i></i><span>⌁</span></div>
+          <h2>还没有发现可交换成员</h2>
+          <p>目前没有玩家与你形成双向互补。继续登记重复卡，或邀请其他玩家整理卡册。</p>
+          <button class="primary-button" id="backToCardsButton">继续整理卡册 <span>→</span></button>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="login-dialog" id="loginDialog">
+      <div class="dialog-art" aria-hidden="true">
+        <div class="card-stack"><i></i><i></i><i></i></div>
+        <div class="dialog-shield">⇄</div>
+        <span>PLAYER NAME<br />ONLY</span>
+      </div>
+      <form method="dialog" id="loginForm">
+        <button class="close-dialog" value="cancel" aria-label="关闭" id="closeDialog">×</button>
+        <span class="section-kicker">JOIN THE MATCH POOL</span>
+        <h2>输入玩家名字</h2>
+        <p>名字就是你的卡册入口。不会要求玩家标签、部落信息、密码或验证码。</p>
+
+        <div class="form-grid single-field">
+          <label><span>玩家名字</span><input id="playerName" name="playerName" maxlength="30" placeholder="例如：首领本人" autocomplete="nickname" required /></label>
+        </div>
+
+        <div class="form-note"><span>i</span> 只有双方都拥有对方所缺的重复卡，系统才会判定匹配成功。</div>
+        <button class="primary-button login-submit" value="default" type="submit">进入卡册 <span>→</span></button>
+      </form>
+    </dialog>
+  </body>
+</html>
