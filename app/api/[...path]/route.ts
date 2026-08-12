@@ -45,6 +45,9 @@ async function ensureStorage(db: D1Database) {
       updated_at TEXT NOT NULL
     )`),
     db.prepare("CREATE UNIQUE INDEX IF NOT EXISTS profiles_player_name_key_unique ON profiles (player_name_key)"),
+    db.prepare("DELETE FROM profiles WHERE id = ? OR player_name = ?").bind("moon-queen", "月光女皇"),
+    db.prepare("DELETE FROM profiles WHERE id = ? OR player_name = ?").bind("green-lightning", "绿色闪电"),
+    db.prepare("DELETE FROM profiles WHERE id = ? OR player_name = ?").bind("night-builder", "夜世界工头"),
   ]);
 }
 

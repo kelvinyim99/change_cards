@@ -5,6 +5,9 @@ import test from "node:test";
 test("production API never inserts demonstration profiles", async () => {
   const route = await readFile(new URL("../app/api/[...path]/route.ts", import.meta.url), "utf8");
   assert.doesNotMatch(route, /DEMO_PROFILES|INSERT OR IGNORE INTO profiles/);
+  for (const id of ["moon-queen", "green-lightning", "night-builder"]) {
+    assert.match(route, new RegExp(`DELETE FROM profiles[\\s\\S]*${id}`));
+  }
 });
 
 test("data migration removes every former demonstration profile", async () => {
