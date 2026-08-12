@@ -1,5 +1,10 @@
 .DS_Store
 node_modules/
+dist/
+.next/
+.wrangler/
+.open-next/
+.vinext/
 test-artifacts/
 data/*.tmp
 *.log
