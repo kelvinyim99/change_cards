@@ -9,27 +9,6 @@ type Profile = {
   updatedAt: string;
 };
 
-const DEMO_PROFILES: Profile[] = [
-  {
-    id: "moon-queen",
-    playerName: "月光女皇",
-    inventory: { giant: 2, balloon: 2, "electro-titan": 2, barbarian: 0, healer: 0, miner: 0, golem: 2, "ice-golem": 2, "builder-boxer-giant": 2, "super-dragon": 2, "ice-hound": 2 },
-    updatedAt: "2026-08-12T10:18:00.000Z",
-  },
-  {
-    id: "green-lightning",
-    playerName: "绿色闪电",
-    inventory: { barbarian: 0, goblin: 2, "meteor-golem": 2, headhunter: 2, druid: 2, "ruin-witch": 2, "builder-cannon-cart": 2, "builder-hog-glider": 2, "super-wall-breaker": 2, "super-yeti": 2, "super-wizard": 0 },
-    updatedAt: "2026-08-12T09:58:00.000Z",
-  },
-  {
-    id: "night-builder",
-    playerName: "夜世界工头",
-    inventory: { barbarian: 1, healer: 0, "builder-raged-barbarian": 2, "builder-sneaky-archer": 0, "builder-beta-minion": 2, "builder-baby-dragon": 2, "builder-power-pekka": 2, "super-wizard": 0, "rocket-balloon": 2, "super-minion": 2, "super-witch": 2 },
-    updatedAt: "2026-08-12T09:46:00.000Z",
-  },
-];
-
 function cleanName(value: unknown): string {
   return String(value ?? "").trim().replace(/[<>]/g, "").slice(0, 30);
 }
@@ -67,9 +46,6 @@ async function ensureStorage(db: D1Database) {
     )`),
     db.prepare("CREATE UNIQUE INDEX IF NOT EXISTS profiles_player_name_key_unique ON profiles (player_name_key)"),
   ]);
-  await db.batch(DEMO_PROFILES.map((profile) => db.prepare(
-    "INSERT OR IGNORE INTO profiles (id, player_name, player_name_key, inventory_json, updated_at) VALUES (?, ?, ?, ?, ?)",
-  ).bind(profile.id, profile.playerName, comparableName(profile.playerName), JSON.stringify(profile.inventory), profile.updatedAt)));
 }
 
 async function allProfiles(db: D1Database): Promise<Profile[]> {
