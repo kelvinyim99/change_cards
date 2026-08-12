@@ -1,7 +1,6 @@
 import { getD1 } from "../../../db";
 import { CARDS, CARD_IDS, CATEGORIES } from "../../../lib/cards.mjs";
 import { findMatches } from "../../../lib/matching.mjs";
-import { env } from "cloudflare:workers";
 
 type Profile = {
   id: string;
@@ -46,9 +45,6 @@ async function ensureStorage(db: D1Database) {
       updated_at TEXT NOT NULL
     )`),
     db.prepare("CREATE UNIQUE INDEX IF NOT EXISTS profiles_player_name_key_unique ON profiles (player_name_key)"),
-    db.prepare("DELETE FROM profiles WHERE id = ? OR player_name = ?").bind("moon-queen", "月光女皇"),
-    db.prepare("DELETE FROM profiles WHERE id = ? OR player_name = ?").bind("green-lightning", "绿色闪电"),
-    db.prepare("DELETE FROM profiles WHERE id = ? OR player_name = ?").bind("night-builder", "夜世界工头"),
   ]);
 }
 
@@ -69,19 +65,6 @@ async function handle(request: Request): Promise<Response> {
 
     if (request.method === "GET" && pathname === "/api/cards") {
       return Response.json({ cards: CARDS, categories: CATEGORIES });
-    }
-
-    if (request.method === "DELETE" && pathname === "/api/maintenance/demo-profiles") {
-      const cleanupToken = (env as unknown as Record<string, string | undefined>).DEMO_CLEANUP_TOKEN;
-      if (!cleanupToken || request.headers.get("Authorization") !== `Bearer ${cleanupToken}`) {
-        return Response.json({ error: "接口不存在" }, { status: 404 });
-      }
-      const results = await db.batch([
-        db.prepare("DELETE FROM profiles WHERE id = ? OR player_name = ?").bind("moon-queen", "月光女皇"),
-        db.prepare("DELETE FROM profiles WHERE id = ? OR player_name = ?").bind("green-lightning", "绿色闪电"),
-        db.prepare("DELETE FROM profiles WHERE id = ? OR player_name = ?").bind("night-builder", "夜世界工头"),
-      ]);
-      return Response.json({ deleted: results.reduce((total, result) => total + Number(result.meta.changes || 0), 0) });
     }
 
     if (request.method === "POST" && pathname === "/api/login") {
@@ -145,4 +128,3 @@ async function handle(request: Request): Promise<Response> {
 export const GET = handle;
 export const POST = handle;
 export const PUT = handle;
-export const DELETE = handle;
